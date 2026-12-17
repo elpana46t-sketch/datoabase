@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#172019">
+<title>GOAE | Centro de Datos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="local.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark"><img src="emblema-goae.png" alt="Emblema oficial GOAE"></div>
+      <div><div class="brand-name">GOAE</div><div class="brand-sub">CENTRO DE DATOS</div></div>
+      <button class="icon-btn mobile-close" id="closeSidebar" aria-label="Cerrar menú">×</button>
+    </div>
+    <div class="side-label">CENTRO DE OPERACIONES</div>
+    <nav class="nav">
+      <button class="nav-item active" data-view="dashboard"><span>▦</span> Panel de mando</button>
+      <button class="nav-item" data-view="projects"><span>▤</span> Proyectos <b class="nav-count">0</b></button>
+      <button class="nav-item" data-view="tasks"><span>☷</span> Tareas</button>
+      <button class="nav-item" data-view="incidents"><span>⚠</span> Incidencias <b class="nav-count alert">0</b></button>
+      <button class="nav-item" data-view="calendar"><span>▦</span> Calendario</button>
+      <div class="side-label separated">DOCUMENTACIÓN</div>
+      <button class="nav-item" data-view="reports"><span>▧</span> Informes</button>
+      <button class="nav-item" data-view="archive"><span>▣</span> Archivo documental</button>
+      <div class="side-label separated">ADMINISTRACIÓN</div>
+      <button class="nav-item" data-view="team"><span>♙</span> Personal logístico</button>
+      <button class="nav-item" data-view="activity"><span>◷</span> Registro de actividad</button>
+      <button class="nav-item" data-view="settings"><span>⚙</span> Configuración</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="connection"><i></i><span>MODO LOCAL · SIN CONEXIÓN SUPABASE</span></div>
+      <div class="user-mini"><div class="avatar">DL</div><div><strong>Dirección de Logística</strong><small>Administrador local (navegador)</small></div><span class="dots">•••</span></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+      <div class="breadcrumbs">GOAE <span>/</span> <strong id="crumb">Panel de mando</strong></div>
+      <div class="top-actions"><span class="top-date" id="today"></span><button class="top-avatar" id="profileButton" title="Información del perfil">DL</button></div>
+    </header>
+
+    <section class="view active" id="view-dashboard">
+      <div class="page-heading">
+        <div><div class="eyebrow">CENTRO DE OPERACIONES · LOGÍSTICA</div><h1>Panel de mando</h1><p>Visión general del estado de los proyectos y operaciones logísticas.</p></div>
+        <button class="btn btn-primary" id="newProject" data-create="project"><span>＋</span> Nuevo proyecto</button>
+      </div>
+      <div class="status-strip"><div class="status-light"></div><div><strong>VERSIÓN LOCAL FUNCIONAL</strong><small>Los registros se guardan únicamente en este navegador. Esta versión aún no sincroniza datos entre usuarios.</small></div><span class="strip-tag">SOLO LOCAL</span></div>
+      <div class="metric-grid">
+        <article class="metric"><div class="metric-top"><span>PROYECTOS ACTIVOS</span><span class="metric-icon">▤</span></div><div class="metric-number" id="metricActiveProjects">00</div><div class="metric-foot">Sin comparativa histórica</div></article>
+        <article class="metric"><div class="metric-top"><span>TAREAS PENDIENTES</span><span class="metric-icon">☷</span></div><div class="metric-number" id="metricPendingTasks">00</div><div class="metric-foot"><span id="pendingTaskProjects">0</span> proyectos con tareas pendientes</div></article>
+        <article class="metric"><div class="metric-top"><span>PROYECTOS FINALIZADOS</span><span class="metric-icon">✓</span></div><div class="metric-number" id="metricCompletedProjects">00</div><div class="metric-foot">Total registrado</div></article>
+        <article class="metric metric-danger"><div class="metric-top"><span>INCIDENCIAS ABIERTAS</span><span class="metric-icon">⚠</span></div><div class="metric-number" id="metricOpenIncidents">00</div><div class="metric-foot"><span class="warning">Requieren seguimiento</span></div></article>
+      </div>
+      <div class="content-grid">
+        <section class="panel projects-panel">
+          <div class="panel-heading"><div><div class="eyebrow">SEGUIMIENTO</div><h2>Proyectos destacados</h2></div><button class="text-btn" data-goto="projects">Ver todos <span>→</span></button></div>
+          <div class="project-list" id="dashboardProjectList">
+            <div class="project-row"><div class="project-symbol tech">⌘</div><div class="project-info"><div class="project-title">Portal Vanguardia <span class="pill pill-blue">En desarrollo</span></div><small>Desarrollo tecnológico · Responsable: Dirección de Logística</small><div class="progress-line"><i style="width:72%"></i></div></div><strong class="percent">72%</strong></div>
+            <div class="project-row"><div class="project-symbol map">⌖</div><div class="project-info"><div class="project-title">GOAE – Centro de Mando <span class="pill pill-amber">En revisión</span></div><small>Cartografía y estrategia · Responsable: Dirección de Logística</small><div class="progress-line"><i style="width:58%"></i></div></div><strong class="percent">58%</strong></div>
+            <div class="project-row"><div class="project-symbol infra">▥</div><div class="project-info"><div class="project-title">Infraestructura de Discord <span class="pill pill-green">Operativo</span></div><small>Infraestructura · Responsable: Equipo técnico</small><div class="progress-line"><i style="width:90%"></i></div></div><strong class="percent">90%</strong></div>
+            <div class="project-row"><div class="project-symbol admin">▤</div><div class="project-info"><div class="project-title">Archivo de procedimientos <span class="pill pill-gray">Pendiente</span></div><small>Administración logística · Sin asignar</small><div class="progress-line"><i style="width:12%"></i></div></div><strong class="percent">12%</strong></div>
+          </div>
+        </section>
+        <section class="panel incidents-panel">
+          <div class="panel-heading"><div><div class="eyebrow">ATENCIÓN</div><h2>Incidencias recientes</h2></div><button class="text-btn" data-goto="incidents">Ver todas <span>→</span></button></div>
+          <div class="incident-list" id="dashboardIncidentList">
+            <div class="incident"><span class="severity high"></span><div><strong>Sincronización pendiente</strong><small>Centro de Mando · Hace 2 h</small></div><span class="pill pill-red">Alta</span></div>
+            <div class="incident"><span class="severity medium"></span><div><strong>Revisión de permisos</strong><small>Portal Vanguardia · Ayer</small></div><span class="pill pill-amber">Media</span></div>
+            <div class="incident"><span class="severity low"></span><div><strong>Documentación incompleta</strong><small>Archivo de procedimientos · 10/12</small></div><span class="pill pill-gray">Baja</span></div>
+          </div>
+          <div class="focus-box"><div class="focus-icon">◎</div><div><strong>Prioridad operativa</strong><p>Resolver las incidencias de prioridad alta antes de cerrar los proyectos relacionados.</p></div></div>
+        </section>
+      </div>
+      <div class="bottom-grid">
+        <section class="panel"><div class="panel-heading"><div><div class="eyebrow">PLANIFICACIÓN</div><h2>Próximos hitos</h2></div><button class="text-btn" data-goto="calendar">Abrir calendario →</button></div>
+          <div class="milestone"><div class="date-block"><b>16</b><small>DIC</small></div><div><strong>Revisión de Centro de Mando</strong><small>GOAE – Centro de Mando · Entrega interna</small></div><span class="pill pill-amber">Próximo</span></div>
+          <div class="milestone"><div class="date-block"><b>18</b><small>DIC</small></div><div><strong>Pruebas de Portal Vanguardia</strong><small>Portal Vanguardia · Validación</small></div><span class="pill pill-blue">Planificado</span></div>
+        </section>
+        <section class="panel activity-panel"><div class="panel-heading"><div><div class="eyebrow">TRAZABILIDAD</div><h2>Actividad reciente</h2></div><button class="text-btn" data-goto="activity">Historial →</button></div>
+          <div id="dashboardActivityList"></div>
+        </section>
+      </div>
+      <footer>GOAE · CENTRO DE DATOS <span>DOCUMENTO Y SISTEMA DE USO INTERNO</span></footer>
+    </section>
+
+    <section class="view placeholder-view" id="view-projects"><div class="page-heading"><div><div class="eyebrow">GESTIÓN Y SEGUIMIENTO</div><h1>Proyectos</h1><p>Registro centralizado de iniciativas, responsables, prioridades y avances.</p></div><button class="btn btn-primary" id="newProject2" data-create="project">＋ Nuevo proyecto</button></div><div class="panel"><div class="panel-heading"><h2>Registro de proyectos</h2><span class="pill pill-gray">Registro local</span></div><div class="table-wrap" id="projectsTable"></div></div></section>
+    <section class="view placeholder-view" id="view-tasks"><div class="page-heading"><div><div class="eyebrow">CONTROL DEL TRABAJO</div><h1>Tareas</h1><p>Actividades asignadas, fechas límite y estado de ejecución.</p></div><button class="btn btn-primary" id="newTask" data-create="task">＋ Nueva tarea</button></div><div class="panel module-panel"><div id="tasksTable"></div></div></section>
+    <section class="view placeholder-view" id="view-incidents"><div class="page-heading"><div><div class="eyebrow">CONTROL DE RIESGOS</div><h1>Incidencias</h1><p>Problemas detectados, gravedad, responsables y resolución.</p></div><button class="btn btn-primary" id="newIncident" data-create="incident">＋ Registrar incidencia</button></div><div class="panel module-panel"><div id="incidentsTable"></div></div></section>
+    <section class="view placeholder-view" id="view-calendar"><div class="page-heading"><div><div class="eyebrow">PLANIFICACIÓN</div><h1>Calendario</h1><p>Fechas de entrega, reuniones y próximos hitos logísticos.</p></div><button class="btn btn-primary" id="newCalendarEvent">＋ Nuevo evento</button></div><div class="panel module-panel"><div id="calendarList"></div></div></section>
+    <section class="view placeholder-view" id="view-reports"><div class="page-heading"><div><div class="eyebrow">DOCUMENTACIÓN EJECUTIVA</div><h1>Informes</h1><p>Centro de generación y consulta de reportes oficiales.</p></div><button class="btn btn-primary" id="reportBtn">▧ Generar informe PDF</button></div><div class="empty-state"><div>▧</div><h2>Generador de informes</h2><p>Genera un informe imprimible con los registros disponibles en este dispositivo.</p></div></section>
+    <section class="view placeholder-view" id="view-archive"><div class="page-heading"><div><div class="eyebrow">REPOSITORIO</div><h1>Archivo documental</h1><p>Documentos, recursos, referencias y archivos de los proyectos.</p></div><button class="btn btn-primary" id="addDocument">＋ Añadir documento</button></div><div class="panel module-panel" id="archiveList"></div></section>
+    <section class="view placeholder-view" id="view-team"><div class="page-heading"><div><div class="eyebrow">ORGANIZACIÓN INTERNA</div><h1>Personal logístico</h1><p>Miembros, responsabilidades y participación en proyectos.</p></div><button class="btn btn-primary" id="inviteMember">＋ Invitar colaborador</button></div><div class="panel module-panel" id="teamList"></div></section>
+    <section class="view placeholder-view" id="view-activity"><div class="page-heading"><div><div class="eyebrow">TRAZABILIDAD</div><h1>Registro de actividad</h1><p>Historial de operaciones y modificaciones realizadas en la plataforma.</p></div></div><div class="panel module-panel"><div id="activityList"></div></div></section>
+    <section class="view placeholder-view" id="view-settings"><div class="page-heading"><div><div class="eyebrow">SISTEMA</div><h1>Configuración</h1><p>Preferencias generales, identidad institucional y parámetros de la plataforma.</p></div></div><div class="panel settings-panel"><h2>Almacenamiento local</h2><p id="storageStatus">Comprobando almacenamiento…</p><button class="btn btn-ghost" id="clearLocalData">Borrar todos los datos locales</button><p class="form-note">Esta acción elimina proyectos, tareas, incidencias e historial guardados en este navegador. No se puede deshacer.</p></div></section>
+  </main>
+</div>
+<div class="overlay" id="overlay"></div>
+<div class="modal-backdrop" id="modalBackdrop"><div class="modal"><div class="modal-head"><div><div class="eyebrow">ALTA DE REGISTRO</div><h2 id="modalTitle">Nuevo proyecto</h2></div><button class="icon-btn" id="modalClose">×</button></div><form id="projectForm"><label>Nombre del proyecto<input required placeholder="Ej. Sistema de comunicaciones GOAE"></label><label>Categoría<select><option>Desarrollo tecnológico</option><option>Cartografía y estrategia</option><option>Infraestructura</option><option>Administración logística</option></select></label><label>Descripción<textarea rows="3" placeholder="Objetivo y alcance del proyecto"></textarea></label><div class="form-actions"><button type="button" class="btn btn-ghost" id="cancelModal">Cancelar</button><button type="submit" class="btn btn-primary">Guardar proyecto</button></div><p class="form-note">Los datos se guardarán en este navegador.</p></form></div></div>
+<div class="toast" id="toast">Esta función se habilitará en una fase posterior.</div>
+<script src="app.js"></script>
+</body>
+</html>
